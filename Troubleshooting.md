@@ -2,6 +2,12 @@ Fixes for common "bugs".
 
 First of all make sure that you have excluded the folder with Live Editor in your Antivirus.
 
+Update your graphic card drivers. Especially important if you have AMD graphic card.
+
+Turn off all applications that potential may hook the DirectX functions. Which means all other third party applications
+that draw on your screen. Like Fraps or RivaTuner etc. 
+
+
 ***
 
 * "I don't have the Lanucher.exe"
