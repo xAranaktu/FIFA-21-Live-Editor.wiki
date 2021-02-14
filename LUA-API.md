@@ -23,6 +23,8 @@ Also, LUA Engine allows you to switch between lua states to access also in-game 
 * [GetDBTableFields](#GetDBTableFields)
 * [GetDBTableRows](#GetDBTableRows)
 * [EditDBTableField](#EditDBTableField)
+* [AddMinifaceToGenerate](#AddMinifaceToGenerate)
+* [GenerateMinifaces](#GenerateMinifaces)
 
 ## Data Types
 
@@ -485,3 +487,89 @@ Log(row.nationality.value)
 > Edited Firstname
 > 37
 ```
+## AddMinifaceToGenerate
+Add player to the queue for generating minifaces.
+Call [GenerateMinifaces](#GenerateMinifaces) to start generating.
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+### Syntax
+```
+void AddMinifaceToGenerate(int playerid, int teamid, string out_path)
+```
+### Return
+void
+
+### Example
+```
+local data = {
+    {158023, 241}
+}
+
+local bIsInCM = IsInCM();
+if (bIsInCM) then
+    for i=1, #data do
+        local playerid = data[i][1] // Render headmodel from this playerid
+        local teamid = data[i][2]   // Render homekit from this teamid
+        if (teamid <= 0) then
+            teamid = 111
+        end
+        
+        // Path is relative to the game installation directory
+        local path = string.format("LiveEditorMods/root/Legacy/data/ui/imgAssets/heads/p%d.DDS", playerid)
+        
+        // Add to Queue
+        AddMinifaceToGenerate(playerid, teamid, path)
+    end
+    Log("Start Generating")
+    
+    // Start generating from queue
+    GenerateMinifaces()
+end
+
+```
+
+## GenerateMinifaces
+Generate minifaces for players in queue.
+Add players by calling [AddMinifaceToGenerate](#AddMinifaceToGenerate)
+
+On my PC it takes around 2s to generate one miniface, so be prepared that if you want to generate a lot of minifaces you will need to wait a while.
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+### Syntax
+```
+void GenerateMinifaces()
+```
+### Return
+void
+
+### Example
+```
+local data = {
+    {158023, 241}
+}
+
+local bIsInCM = IsInCM();
+if (bIsInCM) then
+    for i=1, #data do
+        local playerid = data[i][1] // Render headmodel from this playerid
+        local teamid = data[i][2]   // Render homekit from this teamid
+        if (teamid <= 0) then
+            teamid = 111
+        end
+        
+        // Path is relative to the game installation directory
+        local path = string.format("LiveEditorMods/root/Legacy/data/ui/imgAssets/heads/p%d.DDS", playerid)
+        
+        // Add to Queue
+        AddMinifaceToGenerate(playerid, teamid, path)
+    end
+    Log("Start Generating")
+    
+    // Start generating from queue
+    GenerateMinifaces()
+end
+
+```
+
