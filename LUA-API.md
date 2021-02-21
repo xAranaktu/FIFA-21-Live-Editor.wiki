@@ -25,6 +25,10 @@ Also, LUA Engine allows you to switch between lua states to access also in-game 
 * [EditDBTableField](#EditDBTableField)
 * [AddMinifaceToGenerate](#AddMinifaceToGenerate)
 * [GenerateMinifaces](#GenerateMinifaces)
+* [GetTransferBudget](#GetTransferBudget)
+* [SetTransferBudget](#SetTransferBudget)
+* [GetWageBudget](#GetWageBudget)
+* [SetWageBudget](#SetWageBudget)
 
 ## Data Types
 
@@ -571,5 +575,112 @@ if (bIsInCM) then
     GenerateMinifaces()
 end
 
+```
+
+## GetTransferBudget
+Get user club transfer budget
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+int GetTransferBudget()
+```
+### Return
+Type: **Int**
+- Transfer budget value
+
+### Example
+```
+SetTransferBudget(6777656)
+local transfer_budget = GetTransferBudget()
+Log("transfer_budget: " .. transfer_budget)
+Log(type(transfer_budget))
+
+```
+```
+> transfer_budget: 6777656
+> number
+```
+
+## SetTransferBudget
+Set user club transfer budget
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void SetTransferBudget(int new_transfer_budget)
+```
+### Return
+Type: **void**
+
+### Example
+```
+SetTransferBudget(6777656)
+local transfer_budget = GetTransferBudget()
+Log("transfer_budget: " .. transfer_budget)
+Log(type(transfer_budget))
+
+```
+```
+> transfer_budget: 6777656
+> number
+```
+
+## GetWageBudget
+Get user club wage budget. The value returned will be different than the value you see in game.
+The game divides it by the number of weeks until end of the season.
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+int GetWageBudget()
+```
+### Return
+Type: **Int**
+- Wage budget value
+
+### Example
+```
+SetWageBudget(1234567)
+local wage_budget = GetWageBudget()
+Log("wage_budget: " .. wage_budget)
+Log(type(wage_budget))
+
+```
+```
+> wage_budget: 1234567
+> number
+```
+
+## SetWageBudget
+Set user club wage budget
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void SetWageBudget(int new_wage_budget)
+```
+### Return
+Type: **void**
+
+### Example
+```
+SetWageBudget(1234567)
+local wage_budget = GetWageBudget()
+Log("wage_budget: " .. wage_budget)
+Log(type(wage_budget))
+
+```
+```
+> wage_budget: 1234567
+> number
 ```
 
