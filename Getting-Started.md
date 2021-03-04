@@ -14,7 +14,7 @@ __IF YOU RUN IT WITHOUT UNZIPPING IT WILL NOT WORK__
 Make sure your antivirus isn't blocking the Live Editor.
 
 Then uznip the file using [Winrar](https://www.rarlab.com/download.htm) or [7zip](https://www.7-zip.org/) or anything other you have on your PC.
-After unziping/installing your folder with cheat table should look like this:
+After unziping/installing your folder with the tool should look like this:
 
 ![](https://i.imgur.com/oIstiJR.png)
 
