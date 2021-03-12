@@ -19,6 +19,7 @@ Also, LUA Engine allows you to switch between lua states to access also in-game 
 * [ReloadPlayersManager](#ReloadPlayersManager)
 * [PlayerHasDevelopementPlan](#PlayerHasDevelopementPlan)
 * [PlayerSetValueInDevelopementPlan](#PlayerSetValueInDevelopementPlan)
+* [CreateOfferForPlayer](#CreateOfferForPlayer)
 * [GetDBTablesNames](#GetDBTablesNames)
 * [GetDBTableFields](#GetDBTableFields)
 * [GetDBTableRows](#GetDBTableRows)
@@ -332,6 +333,46 @@ if (bIsInCM) then
     if (PlayerHasDevelopementPlan(158023)) then
         PlayerSetValueInDevelopementPlan(158023, "composure", 99)
     end
+end
+
+```
+
+## CreateOfferForPlayer
+
+Create Transfer (/maybe loan too) offer for player.
+
+Offer type can be any value between 0 and 5 (maybe 6).
+Default offer type is 5. Game commonly uses offer type 3 or 5.
+
+Created offer should appear in-game after 2-5 days. Transfer window probably must be open.
+
+You can use this to create offers for your players and also to initiate transfers between CPU teams.
+Using this doesn't guarantee that the player will change his team. There is always chance that player or team will break negotiations.
+
+The unrealistic transfer offers may not even appear. For example if you will try to create an transfer offer for Messi from AFC Wimbledon game may ignore it and not even show it (because AFC Wimbledon doesn't have enough transfer budget).
+If the transfer offer will somehow appear then for 99% it will fail later on when Messi will negotiate his wage with team (AFC Wimbledon doesn't have enough wage budget to cover Messi salary).
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void CreateOfferForPlayer(int playerid, int offer_from_teamid, int offer_type=5)
+or
+void cCreateOfferForPlayer(int playerid, int offer_from_teamid, int offer_type)
+```
+### Return
+None
+
+### Example
+```
+local bIsInCM = IsInCM();
+
+if (bIsInCM) then
+    -- Create offer for Messi (playerid: 158023)
+    -- From Manchester City (teamid: 10)
+    -- With offer type == 5
+    CreateOfferForPlayer(158023, 10, 5)
 end
 
 ```
