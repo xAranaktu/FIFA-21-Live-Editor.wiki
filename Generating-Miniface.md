@@ -25,16 +25,16 @@ Keep in mind that the process of generating minifaces aren't super fast. On my P
 
 # FAQ
 
-- **Can I make the player to wear the GK kit?**
-- No, it's not possible.
+* **Can I make the player to wear the GK kit?**
+  - No, it's not possible.
 
-- **Where the generated minifaces are stored?**
-- By default in your game installation dir -> `LiveEditorMods\root\Legacy\data\ui\imgAssets\heads`
+* **Where the generated minifaces are stored?**
+  - By default in your game installation dir -> `LiveEditorMods\root\Legacy\data\ui\imgAssets\heads`
 
 ![](https://i.imgur.com/KIYXcaF.png)
 
-- **How can I delete generated minifaces?**
-- Simply by pressing "Delete miniface" in top right corner in player editor, or by deleting the file from game installation dir -> `LiveEditorMods\root\Legacy\data\ui\imgAssets\heads`
+* **How can I delete generated minifaces?**
+  - Simply by pressing "Delete miniface" in top right corner in player editor, or by deleting the file from game installation dir -> `LiveEditorMods\root\Legacy\data\ui\imgAssets\heads`
 
 
 
