@@ -1,6 +1,8 @@
 With the Live Editor v21.1.0.7 or newer you can generate the minifaces for your players. 
 The tool is using the `Player Capture System` created by EA that game is using for generating the miniface for your created player or homegrown talent.
 
+If you want to use custom picture, check the [Importing Miniface Guide](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Importing-Miniface)
+
 # Requirements
 To be able to generate the miniface:
 - You need to have the FIFA Live Editor v21.1.0.7 or newer.
