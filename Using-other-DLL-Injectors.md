@@ -2,7 +2,7 @@
 
 If my launcher is not working even if you disable the antivirus you can try to use other DLL Injectors.
 Google is full of them, find any trusted one which suits you.
-I recommend to use the [GH Injector](https://guidedhacking.com/resources/guided-hacking-dll-injector.4/), never had any problems with it.
+I recommend to use the [GH Injector](https://mega.nz/file/UJ8BSIDS#eZ8otLzZhWwaKk4kbGYsyI5qdLP3cs51vjHkoBcp2L0), never had any problems with it.
 
 # GH Injector
 I'll describe only how to do it with GH Injector, should be pretty much the same in any other injector.
