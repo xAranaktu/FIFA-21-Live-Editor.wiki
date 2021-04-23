@@ -19,6 +19,13 @@ Also, LUA Engine allows you to switch between lua states to access also in-game 
 * [ReloadPlayersManager](#ReloadPlayersManager)
 * [PlayerHasDevelopementPlan](#PlayerHasDevelopementPlan)
 * [PlayerSetValueInDevelopementPlan](#PlayerSetValueInDevelopementPlan)
+* [IsPlayerTransferListed](#IsPlayerTransferListed)
+* [IsPlayerLoanListed](#IsPlayerLoanListed)
+* [AddPlayerToTransferList](#AddPlayerToTransferList)
+* [AddPlayerToLoanList](#AddPlayerToLoanList)
+* [RemovePlayerFromLoanList](#RemovePlayerFromLoanList)
+* [RemovePlayerFromTransferList](#RemovePlayerFromTransferList)
+* [RemovePlayerFromLists](#RemovePlayerFromLists)
 * [CreateOfferForPlayer](#CreateOfferForPlayer)
 * [GetDBTablesNames](#GetDBTablesNames)
 * [GetDBTableFields](#GetDBTableFields)
@@ -336,6 +343,232 @@ if (bIsInCM) then
 end
 
 ```
+
+## IsPlayerTransferListed
+
+Check if player with given playerid is on transfer list.
+If given teamid == 0 then the tool will call [GetTeamIdFromPlayerId](#GetTeamIdFromPlayerId) internally.
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void IsPlayerTransferListed(int playerid, int teamid=0)
+or
+void cIsPlayerTransferListed(int playerid, int teamid)
+```
+### Return
+Type: **Bool**
+- **True** if player is on transfer list
+- **False** if player isn't on transfer list
+
+### Example
+```
+local bIsInCM = IsInCM();
+
+if (bIsInCM) then
+    -- Check if Messi is on transfer list
+    local is_on_transferlist = IsPlayerTransferListed(158023)
+    if (is_on_transferlist) then
+        Log("Player is on transfer list")
+    else
+        Log("Player is not on transfer list")
+    end
+    
+end
+
+```
+
+## IsPlayerLoanListed
+
+Check if player with given playerid is on loan list.
+If given teamid == 0 then the tool will call [GetTeamIdFromPlayerId](#GetTeamIdFromPlayerId) internally.
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void IsPlayerLoanListed(int playerid, int teamid=0)
+or
+void cIsPlayerLoanListed(int playerid, int teamid)
+```
+### Return
+Type: **Bool**
+- **True** if player is on loan list
+- **False** if player isn't on loan list
+
+### Example
+```
+local bIsInCM = IsInCM();
+
+if (bIsInCM) then
+    -- Check if Messi is on loan list
+    local is_on_loanlist = IsPlayerLoanListed(158023)
+    if (is_on_loanlist) then
+        Log("Player is on loan list")
+    else
+        Log("Player is not on loan list")
+    end
+    
+end
+
+```
+
+
+## AddPlayerToTransferList
+
+Adds player with given playerid to transfer list.
+If given teamid == 0 then the tool will call [GetTeamIdFromPlayerId](#GetTeamIdFromPlayerId) internally.
+
+**WARNING!!**
+
+Altho it's possible to make player transfer and loan listed, you shouldn't do that as it doesn't happen in "natural" game environment.
+So, player should be only on loan list **or** only on transfer list.
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void AddPlayerToTransferList(int playerid, int teamid=0)
+or
+void cAddPlayerToTransferList(int playerid, int teamid)
+```
+### Return
+None
+
+### Example
+```
+local bIsInCM = IsInCM();
+
+if (bIsInCM) then
+    -- Make Messi transferlisted
+    AddPlayerToTransferList(158023)
+end
+
+```
+
+## AddPlayerToLoanList
+
+Adds player with given playerid to loan list.
+If given teamid == 0 then the tool will call [GetTeamIdFromPlayerId](#GetTeamIdFromPlayerId) internally.
+
+**WARNING!!**
+
+Altho it's possible to make player transfer and loan listed, you shouldn't do that as it doesn't happen in "natural" game environment.
+So, player should be only on loan list **or** only on transfer list.
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void AddPlayerToLoanList(int playerid, int teamid=0)
+or
+void cAddPlayerToLoanList(int playerid, int teamid)
+```
+### Return
+None
+
+### Example
+```
+local bIsInCM = IsInCM();
+
+if (bIsInCM) then
+    -- Make Messi loanlisted
+    AddPlayerToLoanList(158023)
+end
+
+```
+
+## RemovePlayerFromLists
+
+Remove player with given playerid from transfer and loan list.
+
+If given teamid == 0 then the tool will call [GetTeamIdFromPlayerId](#GetTeamIdFromPlayerId) internally.
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void RemovePlayerFromLists(int playerid, int teamid=0)
+or
+void cRemovePlayerFromLists(int playerid, int teamid)
+```
+### Return
+None
+
+### Example
+```
+local bIsInCM = IsInCM();
+
+if (bIsInCM) then
+    -- Remove Messi from transfer and loan list
+    RemovePlayerFromLists(158023)
+end
+
+```
+
+
+## RemovePlayerFromTransferList
+
+Remove player with given playerid from transfer list
+If given teamid == 0 then the tool will call [GetTeamIdFromPlayerId](#GetTeamIdFromPlayerId) internally.
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void RemovePlayerFromTransferList(int playerid, int teamid=0)
+or
+void cRemovePlayerFromTransferList(int playerid, int teamid)
+```
+### Return
+None
+
+### Example
+```
+local bIsInCM = IsInCM();
+
+if (bIsInCM) then
+    -- Remove Messi from transfer list
+    RemovePlayerFromTransferList(158023)
+end
+
+```
+
+## RemovePlayerFromLoanList
+
+Remove player with given playerid from loan list
+If given teamid == 0 then the tool will call [GetTeamIdFromPlayerId](#GetTeamIdFromPlayerId) internally.
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void RemovePlayerFromLoanList(int playerid, int teamid=0)
+or
+void cRemovePlayerFromLoanList(int playerid, int teamid)
+```
+### Return
+None
+
+### Example
+```
+local bIsInCM = IsInCM();
+
+if (bIsInCM) then
+    -- Remove Messi from loan list
+    RemovePlayerFromLoanList(158023)
+end
+
+```
+
 
 ## CreateOfferForPlayer
 
