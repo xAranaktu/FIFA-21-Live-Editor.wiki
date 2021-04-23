@@ -354,9 +354,9 @@ If given teamid == 0 then the tool will call [GetTeamIdFromPlayerId](#GetTeamIdF
 
 ### Syntax
 ```
-void IsPlayerTransferListed(int playerid, int teamid=0)
+bool IsPlayerTransferListed(int playerid, int teamid=0)
 or
-void cIsPlayerTransferListed(int playerid, int teamid)
+bool cIsPlayerTransferListed(int playerid, int teamid)
 ```
 ### Return
 Type: **Bool**
@@ -390,9 +390,9 @@ If given teamid == 0 then the tool will call [GetTeamIdFromPlayerId](#GetTeamIdF
 
 ### Syntax
 ```
-void IsPlayerLoanListed(int playerid, int teamid=0)
+bool IsPlayerLoanListed(int playerid, int teamid=0)
 or
-void cIsPlayerLoanListed(int playerid, int teamid)
+bool cIsPlayerLoanListed(int playerid, int teamid)
 ```
 ### Return
 Type: **Bool**
