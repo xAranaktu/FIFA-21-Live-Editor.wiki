@@ -15,10 +15,16 @@ Also, LUA Engine allows you to switch between lua states to access also in-game 
 * [GetTeamIdFromPlayerId](#GetTeamIdFromPlayerId)
 * [GetTeamName](#GetTeamName)
 * [GetPlayerName](#GetPlayerName)
+* [SetPlayerSharpness](#SetPlayerSharpness)
+* [SetPlayerMorale](#SetPlayerMorale)
+* [SetPlayerForm](#SetPlayerForm)
+* [SetPlayerFitness](#SetPlayerFitness)
 * [ReloadDB](#ReloadDB)
 * [ReloadPlayersManager](#ReloadPlayersManager)
 * [PlayerHasDevelopementPlan](#PlayerHasDevelopementPlan)
 * [PlayerSetValueInDevelopementPlan](#PlayerSetValueInDevelopementPlan)
+* [TransferPlayer](#TransferPlayer)
+* [ReleasePlayerFromTeam](#ReleasePlayerFromTeam)
 * [IsPlayerTransferListed](#IsPlayerTransferListed)
 * [IsPlayerLoanListed](#IsPlayerLoanListed)
 * [AddPlayerToTransferList](#AddPlayerToTransferList)
@@ -249,6 +255,114 @@ Log(playername)
 > Lionel Messi
 ```
 
+## SetPlayerSharpness
+
+Set player sharpness.
+Use value from 0 to 100.
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+- Only for player in user team
+
+### Syntax
+```
+void SetPlayerSharpness(playerid, new_sharpness)
+```
+### Return
+None
+
+### Example
+```
+-- Set Messi sharpness to 100
+-- Will work only if Messi is in your team
+SetPlayerSharpness(158023, 100)
+```
+
+## SetPlayerMorale
+
+Set player morale.
+Use value from 0 to 100.
+
+
+Min. Morale levels (may be different if you use an mod which changes them):
+- Below 15 for Very Unhappy 
+- 40 for Unhappy
+- 65 for Content 
+- 75 for Happy 
+- 95 for Very Happy
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+- Only for player in user team
+
+### Syntax
+```
+void SetPlayerMorale(playerid, new_morale)
+```
+### Return
+None
+
+### Example
+```
+-- Set Messi morale to 95 (Very Happy)
+-- Will work only if Messi is in your team
+SetPlayerMorale(158023, 95)
+```
+
+## SetPlayerForm
+
+Set player form.
+Use value from 0 to 100.
+
+Min. Form levels (may be different if you use an mod which changes them):
+- Below 25 for Bad
+- 50 for Poor
+- 65 for Okay 
+- 75 for Good 
+- 90 for Excellent
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+- Only for player in user team
+
+### Syntax
+```
+void SetPlayerForm(playerid, new_form)
+```
+### Return
+None
+
+### Example
+```
+-- Set Messi form to 90 (Excellent)
+-- Will work only if Messi is in your team
+SetPlayerForm(158023, 90)
+```
+
+## SetPlayerFitness
+
+Set player match fitness/durability/fitness/stamina (call it as you want ;)).
+
+Use value from 5 to 95. Where 5 is completly tired and 95 is almost full fit.
+I don't recommend to set the value below 5 as it will probably bug the stamina bar.
+Above 95 may bug the whole player/game.
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void SetPlayerFitness(playerid, new_fitness)
+```
+### Return
+None
+
+### Example
+```
+-- Set Messi fitness to 95 (Almost Full Fit)
+SetPlayerFitness(158023, 95)
+```
+
 ## ReloadDB
 
 Reload all database tables in Live Editor memory.
@@ -342,6 +456,77 @@ if (bIsInCM) then
     end
 end
 
+```
+
+## TransferPlayer
+
+**WARNING**
+
+This can damage/break your career save (especially if you do something stupid, like trying to transfer player who is on loan in other club). Use with caution. Remember about backups.
+
+Immediately transfer player to any club (including yours).
+
+Can be used even if the transfer window is closed.
+
+Wage only matters if you transfer the player to your club.
+
+if from_teamid is 0 then the tool will call [GetTeamIdFromPlayerId](#GetTeamIdFromPlayerId) internally
+
+if release_clause is 0 then there won't be any release clause
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void TransferPlayer(playerid, to_teamid, transfersum, wage, contract_length_in_months, from_teamid=0, release_clause=0)
+or
+void cTransferPlayer(playerid, from_teamid, to_teamid, transfersum, release_clause, wage, contract_length_in_months)
+```
+### Return
+None
+
+### Example
+```
+-- Transfer 
+-- Cristiano Ronaldo (playerid: 20801)
+-- To Manchester United (ID: 11)
+-- For 500 euro/usd/gbp
+-- Wage = 600
+-- contract length = 60 months (5 years)
+TransferPlayer(20801, 11, 500, 600, 60)
+```
+
+## ReleasePlayerFromTeam
+
+**WARNING**
+
+This can damage/break your career save (especially if you do something stupid, like trying to release player who is on loan in other club). Use with caution. Remember about backups.
+
+
+Release player from current club.
+
+Under the hood it's just transfering the player to free agents, like that:
+```
+player_teamid = GetTeamIdFromPlayerId(playerid)
+free_agents_teamid = 111592
+cTransferPlayer(playerid, player_teamid, free_agents_teamid, 0, 0, 0, 12)
+```
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void ReleasePlayerFromTeam(playerid)
+```
+### Return
+None
+
+### Example
+```
+-- Make Messi Free Agent
+ReleasePlayerFromTeam(158023)
 ```
 
 ## IsPlayerTransferListed
