@@ -757,10 +757,11 @@ end
 
 ## CreateOfferForPlayer
 
-Create Transfer (/maybe loan too) offer for player.
+Create Transfer or Loan offer for player.
 
 Offer type can be any value between 0 and 5 (maybe 6).
 Default offer type is 5. Game commonly uses offer type 3 or 5.
+For loan offer use offer type == 2 (sometimes you may get loan to buy offer instead of normal offer).
 
 Created offer should appear in-game after 2-5 days. Transfer window probably must be open.
 
