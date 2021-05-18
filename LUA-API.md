@@ -468,6 +468,7 @@ end
 **WARNING**
 
 This can damage/break your career save (especially if you do something stupid, like trying to transfer player who is on loan in other club). Use with caution. Remember about backups.
+Tested only in Manager Career Mode. May not work in Player Career Mode
 
 Immediately transfer player to any club (including yours).
 
@@ -519,6 +520,7 @@ TransferPlayer(20801, 11, 500, 600, 60)
 **WARNING**
 
 This can damage/break your career save. Use with caution. Remember about backups.
+Tested only in Manager Career Mode. May not work in Player Career Mode
 
 Immediately loan player to any club (including yours).
 
