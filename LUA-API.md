@@ -499,6 +499,18 @@ None
 -- For 500 euro/usd/gbp
 -- Wage = 600
 -- contract length = 60 months (5 years)
+
+playerid = 20801
+if (IsPlayerPresigned(playerid)) then
+  -- Delete presigned contract to force transfer
+  DeletePresignedContract(playerid)
+end
+
+if (IsPlayerLoanedOut(playerid)) then
+  -- Terminate loan to force transfer
+  TerminateLoan(playerid)
+end
+
 TransferPlayer(20801, 11, 500, 600, 60)
 ```
 
@@ -537,6 +549,17 @@ None
 -- To Manchester United (ID: 11)
 -- contract length = 12 months (1 year)
 -- loantobuy = -1 (no loan to buy)
+
+if (IsPlayerPresigned(playerid)) then
+  -- Delete presigned contract to force loan
+  DeletePresignedContract(playerid)
+end
+
+if (IsPlayerLoanedOut(playerid)) then
+  -- Terminate loan to force new loan
+  TerminateLoan(playerid)
+end
+
 LoanPlayer(20801, 11, 12, -1)
 ```
 
