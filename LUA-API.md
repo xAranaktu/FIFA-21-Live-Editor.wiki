@@ -526,7 +526,6 @@ Immediately loan player to any club (including yours).
 
 Can be used even if the transfer window is closed.
 
-Wage only matters if you transfer the player to your club.
 
 if from_teamid is 0 then the tool will call [GetTeamIdFromPlayerId](#GetTeamIdFromPlayerId) internally
 
@@ -552,6 +551,8 @@ None
 -- contract length = 12 months (1 year)
 -- loantobuy = -1 (no loan to buy)
 
+local playerid = 20801
+local to_teamid = 11
 if (IsPlayerPresigned(playerid)) then
   -- Delete presigned contract to force loan
   DeletePresignedContract(playerid)
@@ -562,7 +563,7 @@ if (IsPlayerLoanedOut(playerid)) then
   TerminateLoan(playerid)
 end
 
-LoanPlayer(20801, 11, 12, -1)
+LoanPlayer(playerid, to_teamid, 12, -1)
 ```
 
 ## ReleasePlayerFromTeam
