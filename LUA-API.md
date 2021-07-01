@@ -2,6 +2,8 @@
 
 FIFA Live Editor is using Lua 5.3.4 (32 bit) as main scripting language. You can execute lua code by opening menu (F11) -> Lua Engine -> execute.
 
+![](https://i.imgur.com/evZk7JG.png)
+
 Just for your info, Lua scripts created for cheat engine will not work.
 Also, LUA Engine allows you to switch between lua states to access also in-game lua functions. These functions aren't covered in this documentation.
 
