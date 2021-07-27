@@ -33,7 +33,7 @@ To edit team formation editor:
 
 # Adjusting pitch size
 
-![](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Editing-Team-Formation)
+![](https://i.imgur.com/47wWef5.gif)
 
 If the pitch is too small or too big you can adjust the size by holding left mouse button over the triangle in bottom left corner of the window and moving your mouse.
 
