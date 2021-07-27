@@ -7,5 +7,6 @@
     * [Editing Player](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Editing-Player)
     * [Generating Miniface](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Generating-Miniface)
     * [Importing Miniface](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Importing-Miniface)
+    * [Editing Team Formation](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Editing-Team-Formation)
     * [Modding Legacy Files](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Modding-legacy-files)
     * [Using other DLL injectors](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Using-other-DLL-Injectors)
