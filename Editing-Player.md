@@ -40,7 +40,7 @@ Then when starting new career pick "Use Current Squads"
 To open player editor:
 - Run the FIFA 21 Live Editor. ([Getting Started Guide](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Getting-Started))
 - Load the game mode where you want to edit player
-- Press F11 or Home key on your keyboard to open the menu
+- Press F11 on your keyboard to open the menu
 - Press Players Editor button to open the players editor window
 - Wait a moment until the tool load the players
 
