@@ -4,6 +4,7 @@
 * [Troubleshooting](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Troubleshooting)
 * [LUA API](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/LUA-API)
 * Guides
+    * [Editing Game Database](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Editing-Game-Database)
     * [Editing Player](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Editing-Player)
     * [Generating Miniface](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Generating-Miniface)
     * [Importing Miniface](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Importing-Miniface)
