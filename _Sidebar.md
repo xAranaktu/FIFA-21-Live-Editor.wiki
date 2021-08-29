@@ -6,6 +6,7 @@
 * Guides
     * [Editing Game Database](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Editing-Game-Database)
     * [Editing Player](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Editing-Player)
+    * [Player Transfers](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Player-Transfers)
     * [Generating Miniface](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Generating-Miniface)
     * [Importing Miniface](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Importing-Miniface)
     * [Editing Team Formation](https://github.com/xAranaktu/FIFA-21-Live-Editor/wiki/Editing-Team-Formation)
